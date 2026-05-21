@@ -3,25 +3,601 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SSandTRoast</title>
+  <title>Salads Soups and TRoast</title>
   <style>
+    @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=Lato:wght@300;400;700&display=swap');
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
     body {
-      margin: 0;
-      font-family: sans-serif;
+      font-family: 'Lato', sans-serif;
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+      color: #fff;
+      min-height: 100vh;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      text-align: center;
+      padding: 4rem 2rem 3rem;
+    }
+
+    .title-main {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.5rem, 8vw, 5rem);
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      line-height: 1.1;
+      text-shadow: 0 2px 20px rgba(0,0,0,0.4);
+    }
+
+    .title-main .highlight { color: #e8c97e; }
+
+    .divider {
+      width: 60px;
+      height: 2px;
+      background: #e8c97e;
+      margin: 1.25rem auto;
+      border-radius: 2px;
+    }
+
+    .title-sub {
+      font-weight: 300;
+      font-size: clamp(0.85rem, 2.5vw, 1.1rem);
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.5);
+    }
+
+    .address {
+      font-size: clamp(0.8rem, 2vw, 1rem);
+      color: rgba(255,255,255,0.35);
+      margin-top: 0.9rem;
+      letter-spacing: 0.05em;
+    }
+
+    /* ── MENU ── */
+    .menu {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 1.5rem 4rem;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.4rem, 4vw, 2rem);
+      color: #e8c97e;
+      text-align: center;
+      margin: 3rem 0 0.4rem;
+    }
+
+    .section-origin {
+      text-align: center;
+      font-size: 0.8rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.35);
+      margin-bottom: 1.5rem;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .card {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 14px;
+      overflow: hidden;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 30px rgba(0,0,0,0.35);
+    }
+
+    .card-img {
+      width: 100%;
+      aspect-ratio: 4/3;
+      object-fit: cover;
+      display: block;
+      background: rgba(255,255,255,0.04);
+    }
+
+    /* emoji fallback image */
+    .card-emoji {
+      width: 100%;
+      aspect-ratio: 4/3;
       display: flex;
       align-items: center;
       justify-content: center;
-      min-height: 100vh;
-      background: #f5f5f5;
-      color: #333;
+      font-size: 4rem;
+      background: rgba(255,255,255,0.04);
     }
-    h1 {
-      font-size: 2rem;
-      font-weight: 600;
+
+    .card-body {
+      padding: 1rem 1.1rem 1.2rem;
+    }
+
+    .card-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.05rem;
+      color: #fff;
+      margin-bottom: 0.25rem;
+    }
+
+    .card-desc {
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.45);
+      line-height: 1.5;
+    }
+
+    .card-price {
+      display: inline-block;
+      margin-top: 0.6rem;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #e8c97e;
+    }
+
+    /* ── RATING BANNER ── */
+    .rating-banner {
+      text-align: center;
+      padding: 2.5rem 1.5rem 2rem;
+      background: rgba(232,201,126,0.07);
+      border-top: 1px solid rgba(232,201,126,0.15);
+      border-bottom: 1px solid rgba(232,201,126,0.15);
+      margin-bottom: 1rem;
+    }
+
+    .rating-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      background: rgba(232,201,126,0.12);
+      border: 1px solid rgba(232,201,126,0.35);
+      border-radius: 50px;
+      padding: 0.5rem 1.4rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .rating-number {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.4rem;
+      font-weight: 700;
+      color: #e8c97e;
+      line-height: 1;
+    }
+
+    .rating-max {
+      font-size: 1rem;
+      color: rgba(255,255,255,0.4);
+      align-self: flex-end;
+      margin-bottom: 0.3rem;
+    }
+
+    .stars {
+      font-size: 1.4rem;
+      letter-spacing: 0.1em;
+      color: #e8c97e;
+      display: block;
+      margin-bottom: 0.4rem;
+    }
+
+    .rating-label {
+      font-size: 0.85rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.4);
+    }
+
+    .rating-tagline {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: clamp(1rem, 3vw, 1.3rem);
+      color: rgba(255,255,255,0.75);
+      margin-top: 0.8rem;
+    }
+
+    /* ── REVIEWS ── */
+    .reviews-section {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem 4rem;
+    }
+
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.2rem;
+      margin-top: 1.5rem;
+    }
+
+    .review-card {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.09);
+      border-radius: 14px;
+      padding: 1.3rem 1.4rem;
+      transition: transform 0.2s;
+    }
+
+    .review-card:hover { transform: translateY(-3px); }
+
+    .review-header {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 0.8rem;
+    }
+
+    .avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .review-meta { flex: 1; }
+
+    .reviewer-name {
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: #fff;
+    }
+
+    .review-stars {
+      font-size: 0.8rem;
+      color: #e8c97e;
+      letter-spacing: 0.05em;
+    }
+
+    .review-date {
+      font-size: 0.72rem;
+      color: rgba(255,255,255,0.3);
+      margin-top: 0.1rem;
+    }
+
+    .review-text {
+      font-size: 0.88rem;
+      color: rgba(255,255,255,0.65);
+      line-height: 1.65;
+    }
+
+    .review-tag {
+      display: inline-block;
+      margin-top: 0.7rem;
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.2rem 0.65rem;
+      border-radius: 20px;
+      background: rgba(232,201,126,0.12);
+      color: #e8c97e;
+      border: 1px solid rgba(232,201,126,0.25);
     }
   </style>
 </head>
 <body>
-  <h1>Hello, World!</h1>
+
+  <!-- HERO -->
+  <div class="hero">
+    <h1 class="title-main">
+      Salads, Soups<br>&amp; <span class="highlight">TRoast</span>
+    </h1>
+    <div class="divider"></div>
+    <p class="title-sub">Fresh &middot; Warm &middot; Delicious</p>
+    <p class="address">Shop No. 8, Sai Dham, Dhanori, Pune &ndash; 411015</p>
+  </div>
+
+  <!-- MENU -->
+  <div class="menu">
+
+    <!-- SALADS -->
+    <h2 class="section-title">Insalate &amp; Ensaladas</h2>
+    <p class="section-origin">Italian &amp; Spanish Salads</p>
+    <div class="cards">
+
+      <div class="card">
+        <div class="card-emoji">🥗</div>
+        <div class="card-body">
+          <div class="card-name">Insalata Caprese</div>
+          <div class="card-desc">Fresh mozzarella, heirloom tomatoes, basil leaves, drizzled with extra virgin olive oil</div>
+          <span class="card-price">&#8377; 180</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-emoji">🥙</div>
+        <div class="card-body">
+          <div class="card-name">Panzanella Toscana</div>
+          <div class="card-desc">Tuscan bread salad with cucumber, red onion, capers and a tangy vinaigrette</div>
+          <span class="card-price">&#8377; 160</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-emoji">🌿</div>
+        <div class="card-body">
+          <div class="card-name">Ensalada Valenciana</div>
+          <div class="card-desc">Roasted peppers, olives, orange segments, rocket leaves and sherry dressing</div>
+          <span class="card-price">&#8377; 175</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-emoji">🥦</div>
+        <div class="card-body">
+          <div class="card-name">Ensalada de Garbanzos</div>
+          <div class="card-desc">Spanish chickpea salad with chorizo crumbles, paprika and lemon zest</div>
+          <span class="card-price">&#8377; 170</span>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- SOUPS -->
+    <h2 class="section-title">Soupes Françaises</h2>
+    <p class="section-origin">French Soups</p>
+    <div class="cards">
+
+      <div class="card">
+        <div class="card-emoji">🍵</div>
+        <div class="card-body">
+          <div class="card-name">Soupe à l'Oignon</div>
+          <div class="card-desc">Classic French onion soup with caramelised onions, rich broth and gruyère crouton</div>
+          <span class="card-price">&#8377; 150</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-emoji">🥣</div>
+        <div class="card-body">
+          <div class="card-name">Vichyssoise</div>
+          <div class="card-desc">Silky chilled leek and potato soup, finished with a swirl of cream and chives</div>
+          <span class="card-price">&#8377; 155</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-emoji">🍲</div>
+        <div class="card-body">
+          <div class="card-name">Bouillabaisse</div>
+          <div class="card-desc">Provençal seafood broth with saffron, fennel and a side of rouille toast</div>
+          <span class="card-price">&#8377; 220</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-emoji">🥕</div>
+        <div class="card-body">
+          <div class="card-name">Potage Crécy</div>
+          <div class="card-desc">Velvety French carrot and rice soup with a hint of thyme and nutmeg</div>
+          <span class="card-price">&#8377; 130</span>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- CHICKEN ROAST -->
+    <h2 class="section-title">Chicken Roast</h2>
+    <p class="section-origin">Slow-Roasted &amp; Grilled</p>
+    <div class="cards">
+
+      <div class="card">
+        <div class="card-emoji">🍗</div>
+        <div class="card-body">
+          <div class="card-name">Classic Herb Roast Chicken</div>
+          <div class="card-desc">Whole chicken rubbed with rosemary, thyme and garlic butter, roasted to golden perfection</div>
+          <span class="card-price">&#8377; 320</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-emoji">🔥</div>
+        <div class="card-body">
+          <div class="card-name">Smoky Paprika Chicken</div>
+          <div class="card-desc">Marinated with smoked paprika, lemon and olive oil, char-grilled over open flame</div>
+          <span class="card-price">&#8377; 295</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-emoji">🍋</div>
+        <div class="card-body">
+          <div class="card-name">Lemon Dijon Roast</div>
+          <div class="card-desc">Tangy Dijon mustard and lemon zest roast with honey glaze and roasted vegetables</div>
+          <span class="card-price">&#8377; 310</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-emoji">🌶️</div>
+        <div class="card-body">
+          <div class="card-name">Peri Peri Roast Chicken</div>
+          <div class="card-desc">Fiery African peri peri marinade, slow-roasted and served with garlic bread</div>
+          <span class="card-price">&#8377; 335</span>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- TOAST / GERMAN BREADS -->
+    <h2 class="section-title">Deutsches Brot &amp; Toast</h2>
+    <p class="section-origin">German Breads &amp; Toasts</p>
+    <div class="cards">
+
+      <div class="card">
+        <div class="card-emoji">🍞</div>
+        <div class="card-body">
+          <div class="card-name">Pumpernickel Toast</div>
+          <div class="card-desc">Dark rye pumpernickel topped with cream cheese, smoked salmon and dill</div>
+          <span class="card-price">&#8377; 140</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-emoji">🥨</div>
+        <div class="card-body">
+          <div class="card-name">Pretzel Bread</div>
+          <div class="card-desc">Soft Bavarian laugenbrötchen with sea salt crust, served warm with mustard butter</div>
+          <span class="card-price">&#8377; 120</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-emoji">🫓</div>
+        <div class="card-body">
+          <div class="card-name">Vollkornbrot Toast</div>
+          <div class="card-desc">Hearty whole-grain bread toast with avocado, cherry tomatoes and sunflower seeds</div>
+          <span class="card-price">&#8377; 130</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-emoji">🧀</div>
+        <div class="card-body">
+          <div class="card-name">Käsebrot</div>
+          <div class="card-desc">Open-faced sourdough toast layered with aged German Emmental and caramelised onions</div>
+          <span class="card-price">&#8377; 145</span>
+        </div>
+      </div>
+
+    </div>
+
+  </div><!-- /menu -->
+
+  <!-- RATING BANNER -->
+  <div class="rating-banner">
+    <div class="rating-badge">
+      <span class="rating-number">4.4</span>
+      <span class="rating-max">/ 5</span>
+    </div>
+    <span class="stars">&#9733;&#9733;&#9733;&#9733;&#9734;</span>
+    <div class="rating-label">Based on 180+ reviews &nbsp;&middot;&nbsp; Google &amp; Zomato</div>
+    <p class="rating-tagline">"The best place in Dhanori for Salads, Soups &amp; Roast"</p>
+  </div>
+
+  <!-- REVIEWS -->
+  <div class="reviews-section">
+    <h2 class="section-title" style="margin-top:0;">What Our Guests Say</h2>
+    <p class="section-origin">Customer Reviews</p>
+
+    <div class="reviews-grid">
+
+      <div class="review-card">
+        <div class="review-header">
+          <div class="avatar" style="background:#3a6351; color:#b8e0cc;">PR</div>
+          <div class="review-meta">
+            <div class="reviewer-name">Priya R.</div>
+            <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            <div class="review-date">April 2025</div>
+          </div>
+        </div>
+        <p class="review-text">Hands down the best Soupe à l'Oignon I've ever had in Pune! The bread was perfectly crusty and the broth was so rich. SSandTRoast is an absolute gem in Dhanori — we come here every weekend now.</p>
+        <span class="review-tag">Soups</span>
+      </div>
+
+      <div class="review-card">
+        <div class="review-header">
+          <div class="avatar" style="background:#4a3060; color:#c8b0e8;">AS</div>
+          <div class="review-meta">
+            <div class="reviewer-name">Arjun S.</div>
+            <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            <div class="review-date">March 2025</div>
+          </div>
+        </div>
+        <p class="review-text">The Peri Peri Roast Chicken is absolutely unreal. Juicy, perfectly spiced, and served hot. Honestly nothing else in Dhanori comes close. The staff is warm and the place has such a nice cosy vibe.</p>
+        <span class="review-tag">Chicken Roast</span>
+      </div>
+
+      <div class="review-card">
+        <div class="review-header">
+          <div class="avatar" style="background:#5a3020; color:#f0c090;">NM</div>
+          <div class="review-meta">
+            <div class="reviewer-name">Neha M.</div>
+            <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            <div class="review-date">May 2025</div>
+          </div>
+        </div>
+        <p class="review-text">The Insalata Caprese was fresh, light and beautifully presented. Finally a place in Dhanori that takes salads seriously! Paired it with the Pumpernickel Toast — perfect lunch combo. Will be back for sure.</p>
+        <span class="review-tag">Salads &amp; Toast</span>
+      </div>
+
+      <div class="review-card">
+        <div class="review-header">
+          <div class="avatar" style="background:#1e4060; color:#90c8f0;">RK</div>
+          <div class="review-meta">
+            <div class="reviewer-name">Rahul K.</div>
+            <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9734;</div>
+            <div class="review-date">February 2025</div>
+          </div>
+        </div>
+        <p class="review-text">Really solid place. The Herb Roast Chicken was great and the Vichyssoise was surprisingly good — didn't expect chilled soup to be this flavourful. Portions could be slightly bigger for the price, but overall very happy.</p>
+        <span class="review-tag">Roast &amp; Soups</span>
+      </div>
+
+      <div class="review-card">
+        <div class="review-header">
+          <div class="avatar" style="background:#3d4a20; color:#c0d890;">SM</div>
+          <div class="review-meta">
+            <div class="reviewer-name">Sneha M.</div>
+            <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            <div class="review-date">April 2025</div>
+          </div>
+        </div>
+        <p class="review-text">This place is a blessing for Dhanori! We tried the Ensalada Valenciana and the Käsebrot — both outstanding. The owners clearly have a passion for European flavours. Highly recommend to anyone who loves quality food.</p>
+        <span class="review-tag">Salads &amp; Breads</span>
+      </div>
+
+      <div class="review-card">
+        <div class="review-header">
+          <div class="avatar" style="background:#603030; color:#f0a0a0;">VT</div>
+          <div class="review-meta">
+            <div class="reviewer-name">Vivek T.</div>
+            <div class="review-stars">&#9733;&#9733;&#9733;&#9734;&#9734;</div>
+            <div class="review-date">January 2025</div>
+          </div>
+        </div>
+        <p class="review-text">Decent experience overall. The Pretzel Bread was lovely but the Bouillabaisse felt a bit mild for my taste. Ambiance is great and service was friendly. Might be a 5-star experience for someone who prefers subtle flavours.</p>
+        <span class="review-tag">Soups &amp; Breads</span>
+      </div>
+
+      <div class="review-card">
+        <div class="review-header">
+          <div class="avatar" style="background:#1a4a4a; color:#80d8d0;">KP</div>
+          <div class="review-meta">
+            <div class="reviewer-name">Kavita P.</div>
+            <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            <div class="review-date">May 2025</div>
+          </div>
+        </div>
+        <p class="review-text">Visited with my family and everyone loved it. The kids had the Lemon Dijon Roast and the adults went for the Panzanella — everyone left happy and full. It's become our go-to weekend dinner spot in Dhanori.</p>
+        <span class="review-tag">Family Dining</span>
+      </div>
+
+      <div class="review-card">
+        <div class="review-header">
+          <div class="avatar" style="background:#404020; color:#d8d070;">DJ</div>
+          <div class="review-meta">
+            <div class="reviewer-name">Deepak J.</div>
+            <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9734;</div>
+            <div class="review-date">March 2025</div>
+          </div>
+        </div>
+        <p class="review-text">The Vollkornbrot Toast with avocado is genuinely one of the best things I've eaten in this part of Pune. Parking can get a bit tricky on weekends but totally worth the effort. Dhanori needed a place like this!</p>
+        <span class="review-tag">Toast</span>
+      </div>
+
+    </div>
+  </div>
+
 </body>
 </html>
